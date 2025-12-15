@@ -1,0 +1,31 @@
+package com.instantsystem.news.data
+
+import com.instantsystem.core.domain.ArticlesApi
+import com.instantsystem.core.domain.model.Article
+import com.instantsystem.core.domain.model.RequestParameters
+import com.instantsystem.core.domain.model.RequestResponse
+import com.instantsystem.news.domain.ArticlesRepository
+import kotlinx.coroutines.flow.Flow
+
+class ArticlesRepositoryImpl(
+    private val articlesApi: ArticlesApi
+): ArticlesRepository {
+
+    override fun getArticles(parameters: RequestParameters): Flow<Result<List<Article>>> {
+        return kotlinx.coroutines.flow.flow {
+            try {
+                val response = articlesApi.getArticles(parameters)
+                when (response) {
+                    is RequestResponse.ArticlesResponse -> {
+                        emit(Result.success(response.articles))
+                    }
+                    is RequestResponse.Error -> {
+                        emit(Result.failure(Exception(response.message)))
+                    }
+                }
+            } catch (e: Exception) {
+                emit(Result.failure(e))
+            }
+        }
+    }
+}

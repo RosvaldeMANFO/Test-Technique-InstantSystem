@@ -14,6 +14,8 @@ composeNavigation = "2.9.6"
 koin-bom = "4.1.1"
 coil = "3.3.0"
 coroutines = "1.10.2"
+mockk = "1.14.7"
+turbine = "1.2.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -57,6 +59,9 @@ coil-network = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref= "
 
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+
+mockk = { module = "io.mockk:mockk", version.ref = "mockk"}
+turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

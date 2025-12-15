@@ -2,6 +2,9 @@ package com.instantsystem.news
 
 import com.instantsystem.core.data.ArticlesApiImpl
 import com.instantsystem.core.domain.ArticlesApi
+import com.instantsystem.news.data.ArticlesRepositoryImpl
+import com.instantsystem.news.domain.ArticlesRepository
+import com.instantsystem.news.domain.usecase.GetArticlesUseCase
 import org.koin.dsl.module
 
 val AppModule = module {
@@ -11,4 +14,6 @@ val AppModule = module {
             apiKey = BuildConfig.API_KEY,
         )
     }
+    single<ArticlesRepository> { ArticlesRepositoryImpl(get()) }
+    single { GetArticlesUseCase(get()) }
 }
