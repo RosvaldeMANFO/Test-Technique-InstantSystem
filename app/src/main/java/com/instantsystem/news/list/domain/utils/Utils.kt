@@ -1,4 +1,4 @@
-package com.instantsystem.news.domain.utils
+package com.instantsystem.news.list.domain.utils
 
 import android.content.Context
 import java.util.Locale

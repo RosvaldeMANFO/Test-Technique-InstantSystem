@@ -1,9 +1,9 @@
-package com.instantsystem.news.domain.usecase
+package com.instantsystem.news.list.domain.usecase
 
 import com.instantsystem.core.domain.model.Article
 import com.instantsystem.core.domain.model.RequestParameters
 import com.instantsystem.core.domain.model.SortingOrder
-import com.instantsystem.news.domain.ArticlesRepository
+import com.instantsystem.news.list.domain.ArticlesRepository
 import kotlinx.coroutines.flow.Flow
 
 class GetArticlesUseCase(

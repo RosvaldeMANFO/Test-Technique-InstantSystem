@@ -1,18 +1,19 @@
-package com.instantsystem.news.data
+package com.instantsystem.news.list.data
 
 import com.instantsystem.core.domain.ArticlesApi
 import com.instantsystem.core.domain.model.Article
 import com.instantsystem.core.domain.model.RequestParameters
 import com.instantsystem.core.domain.model.RequestResponse
-import com.instantsystem.news.domain.ArticlesRepository
+import com.instantsystem.news.list.domain.ArticlesRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 
 class ArticlesRepositoryImpl(
     private val articlesApi: ArticlesApi
 ): ArticlesRepository {
 
     override fun getArticles(parameters: RequestParameters): Flow<Result<List<Article>>> {
-        return kotlinx.coroutines.flow.flow {
+        return flow {
             try {
                 val response = articlesApi.getArticles(parameters)
                 when (response) {
