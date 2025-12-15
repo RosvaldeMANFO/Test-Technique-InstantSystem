@@ -5,6 +5,7 @@ import com.instantsystem.core.domain.model.RequestParameters
 import com.instantsystem.core.domain.model.RequestResponse
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
+import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.auth.Auth
 import io.ktor.client.plugins.auth.providers.BearerTokens
@@ -17,14 +18,14 @@ import io.ktor.client.plugins.websocket.WebSockets
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.request.url
-import io.ktor.client.statement.HttpResponse
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
 class ArticlesApiImpl(
-    val baseUr: String,
-    val apiKey: String
+    val baseUrl: String,
+    val apiKey: String,
+    engine: HttpClientEngine
 ): ArticleApi {
 
     private val jsonConfig = Json {
@@ -34,7 +35,7 @@ class ArticlesApiImpl(
         explicitNulls = false
     }
 
-    private val client = HttpClient {
+    private val client = HttpClient(engine) {
 
         install(ContentNegotiation) {
             json(jsonConfig)
@@ -62,7 +63,7 @@ class ArticlesApiImpl(
         }
 
         defaultRequest {
-            url(baseUr)
+            url(baseUrl)
         }
     }
 
