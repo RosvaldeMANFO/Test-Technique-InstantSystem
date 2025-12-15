@@ -1,11 +1,12 @@
 package com.instantsystem.core.data
 
-import com.instantsystem.core.domain.ArticleApi
+import com.instantsystem.core.domain.ArticlesApi
 import com.instantsystem.core.domain.model.RequestParameters
 import com.instantsystem.core.domain.model.RequestResponse
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.auth.Auth
 import io.ktor.client.plugins.auth.providers.BearerTokens
@@ -25,8 +26,8 @@ import kotlinx.serialization.json.Json
 class ArticlesApiImpl(
     val baseUrl: String,
     val apiKey: String,
-    engine: HttpClientEngine
-): ArticleApi {
+    val engine: HttpClientEngine = OkHttp.create(),
+): ArticlesApi {
 
     private val jsonConfig = Json {
         ignoreUnknownKeys = true

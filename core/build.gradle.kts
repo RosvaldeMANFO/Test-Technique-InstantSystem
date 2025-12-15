@@ -49,6 +49,7 @@ dependencies {
     implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.ktor.client.auth )
     testImplementation(libs.ktor.client.mock)
+    implementation(libs.ktor.client.okhttp)
 
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.kotlin.test)
