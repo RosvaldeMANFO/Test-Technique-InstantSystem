@@ -10,7 +10,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import com.instantsystem.news.domain.utils.Utils.getDeviceLanguage
 import com.instantsystem.news.ui.theme.NewsTheme
 
 class MainActivity : ComponentActivity() {
@@ -32,8 +34,9 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
     Text(
-        text = "Hello $name!",
+        text = "Hello ${context.getDeviceLanguage()}!",
         modifier = modifier
     )
 }
