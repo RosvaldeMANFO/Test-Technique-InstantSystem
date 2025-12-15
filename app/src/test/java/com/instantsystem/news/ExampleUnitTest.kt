@@ -1,4 +1,4 @@
-package com.florientmanfo.news
+package com.instantsystem.news
 
 import org.junit.Test
 

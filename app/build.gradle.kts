@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.florientmanfo.news"
+    namespace = "com.instantsystem.news"
     compileSdk = 36
 
     defaultConfig {

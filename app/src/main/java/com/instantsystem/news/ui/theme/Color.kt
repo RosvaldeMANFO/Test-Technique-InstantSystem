@@ -1,4 +1,4 @@
-package com.florientmanfo.news.ui.theme
+package com.instantsystem.news.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
