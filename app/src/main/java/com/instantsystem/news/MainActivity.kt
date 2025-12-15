@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import com.instantsystem.news.domain.utils.Utils.getDeviceLanguage
+import com.instantsystem.news.ui.navigation.AppNavigation
 import com.instantsystem.news.ui.theme.NewsTheme
 
 class MainActivity : ComponentActivity() {
@@ -21,30 +22,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             NewsTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                AppNavigation()
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    Text(
-        text = "Hello ${context.getDeviceLanguage()}!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    NewsTheme {
-        Greeting("Android")
     }
 }
