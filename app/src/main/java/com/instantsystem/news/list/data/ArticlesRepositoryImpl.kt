@@ -15,7 +15,7 @@ class ArticlesRepositoryImpl(
     override fun getArticles(parameters: RequestParameters): Flow<Result<List<Article>>> {
         return flow {
             try {
-                val response = articlesApi.getArticles(parameters)
+                val response = articlesApi.getTopHeadlines(parameters)
                 when (response) {
                     is RequestResponse.ArticlesResponse -> {
                         emit(Result.success(response.articles))

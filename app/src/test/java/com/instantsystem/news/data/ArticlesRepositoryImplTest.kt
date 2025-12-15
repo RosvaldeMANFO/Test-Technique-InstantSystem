@@ -47,7 +47,7 @@ class ArticlesRepositoryImplTest {
         )
         val requestParams = mockk<RequestParameters>()
 
-        coEvery { articlesApi.getArticles(requestParams) } returns apiResponse
+        coEvery { articlesApi.getTopHeadlines(requestParams) } returns apiResponse
 
         // ACT & ASSERT
         articlesRepository.getArticles(requestParams).test {
@@ -74,7 +74,7 @@ class ArticlesRepositoryImplTest {
         )
         val requestParams = mockk<RequestParameters>()
 
-        coEvery { articlesApi.getArticles(requestParams) } returns apiResponse
+        coEvery { articlesApi.getTopHeadlines(requestParams) } returns apiResponse
 
         // ACT & ASSERT
         articlesRepository.getArticles(requestParams).test {
@@ -95,7 +95,7 @@ class ArticlesRepositoryImplTest {
         // ARRANGE
         val exception = RuntimeException("Network connection lost")
         val requestParams = mockk<RequestParameters>()
-        coEvery { articlesApi.getArticles(requestParams) } throws exception
+        coEvery { articlesApi.getTopHeadlines(requestParams) } throws exception
 
         // ACT & ASSERT
         articlesRepository.getArticles(requestParams).test {

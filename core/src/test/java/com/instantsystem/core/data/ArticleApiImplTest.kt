@@ -35,7 +35,7 @@ class ArticlesApiImplTest {
         // Act
         val parameters =
             RequestParameters(page = 1, language = "en", sortingOrder = SortingOrder.POPULARITY)
-        val result = api.getArticles(parameters)
+        val result = api.getTopHeadlines(parameters)
 
         // Assert
         assertTrue(result is RequestResponse.ArticlesResponse)
@@ -60,7 +60,7 @@ class ArticlesApiImplTest {
 
         // Act
         val parameters = RequestParameters(page = 1, language = "en", sortingOrder = SortingOrder.POPULARITY)
-        val result = api.getArticles(parameters)
+        val result = api.getTopHeadlines(parameters)
 
         // Assert
         assertTrue(result is RequestResponse.Error)

@@ -1,4 +1,4 @@
-package com.instantsystem.news.list.domain.utils
+package com.instantsystem.news.utils
 
 import android.content.Context
 import java.util.Locale
@@ -8,6 +8,6 @@ object Utils {
     fun Context.getDeviceLanguage(): String {
         val locale: Locale =
             resources.configuration.locales[0]
-        return locale.toLanguageTag().lowercase()
+        return locale.toLanguageTag().split("-").first()
     }
 }

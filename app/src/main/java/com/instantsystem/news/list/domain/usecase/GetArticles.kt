@@ -12,12 +12,10 @@ class GetArticlesUseCase(
     operator fun invoke(
         page: Int,
         language: String,
-        sortingOrder: SortingOrder
     ): Flow<Result<List<Article>>> {
         val parameters = RequestParameters(
             page = page,
             language = language,
-            sortingOrder = sortingOrder
         )
         return repository.getArticles(parameters)
     }
