@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">News</string>
+    <string name="common_error_message">Une erreur inattendue est survenue. Veuillez réessayer plus tard.</string>
+    <string name="empty_top_headlines">Aucun article à la une n\'est disponible.</string>
+    <string name="news_detail">Détails</string>
+    <string name="loading">Chargement...</string>
 </resources>

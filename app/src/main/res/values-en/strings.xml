@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">News</string>
+    <string name="common_error_message">An unexpected error occurred. Please try again later.</string>
+    <string name="empty_top_headlines">No top headlines available.</string>
+    <string name="news_detail">Details</string>
+    <string name="loading">Loading...</string>
+</resources>

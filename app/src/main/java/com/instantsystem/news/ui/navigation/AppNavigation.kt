@@ -1,7 +1,9 @@
 package com.instantsystem.news.ui.navigation
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffold
 import androidx.compose.material3.adaptive.layout.PaneScaffoldDirective
@@ -34,7 +36,7 @@ fun AppNavigation(
 
     ListDetailPaneScaffold(
         directive = PaneScaffoldDirective.Default,
-        modifier = modifier,
+        modifier = modifier.background(MaterialTheme.colorScheme.surface),
         scaffoldState = adaptiveNavigator.scaffoldState,
         listPane = {
             ArticlesScreen(Modifier.fillMaxSize())

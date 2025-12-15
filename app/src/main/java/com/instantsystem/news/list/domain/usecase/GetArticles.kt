@@ -1,9 +1,8 @@
 package com.instantsystem.news.list.domain.usecase
 
-import com.instantsystem.core.domain.model.Article
 import com.instantsystem.core.domain.model.RequestParameters
-import com.instantsystem.core.domain.model.SortingOrder
 import com.instantsystem.news.list.domain.ArticlesRepository
+import com.instantsystem.news.list.domain.model.ArticleListItem
 import kotlinx.coroutines.flow.Flow
 
 class GetArticlesUseCase(
@@ -12,7 +11,7 @@ class GetArticlesUseCase(
     operator fun invoke(
         page: Int,
         language: String,
-    ): Flow<Result<List<Article>>> {
+    ): Flow<Result<List<ArticleListItem>>> {
         val parameters = RequestParameters(
             page = page,
             language = language,

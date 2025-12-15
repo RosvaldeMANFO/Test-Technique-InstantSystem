@@ -3,12 +3,17 @@ package com.instantsystem.news.list.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.instantsystem.news.list.domain.usecase.GetArticlesUseCase
+import com.instantsystem.news.list.presentation.ArticlesState.Companion.ArticlesEvent
+import com.instantsystem.news.utils.UiText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import com.instantsystem.news.R
+
 
 class ArticlesViewModel(
     private val deviceLang: String,
@@ -30,7 +35,7 @@ class ArticlesViewModel(
             when (it) {
                 is ArticlesState.Loading -> it
                 is ArticlesState.Error -> ArticlesState.Loading
-                is ArticlesState.Success -> it.copy(loadingMore = true)
+                is ArticlesState.Success -> it.copy(isLoadingMore = true)
             }
         }
         with(Dispatchers.IO) {
@@ -42,28 +47,65 @@ class ArticlesViewModel(
             _state.update { oldState ->
                 result.fold(
                     onFailure = {
-                        ArticlesState.Error(message = it.message ?: "An unexpected error occurred")
+                        ArticlesState.Error(message = it.message?.let { message ->
+                            UiText.DynamicString(message)
+                        } ?: UiText.StringResource(R.string.common_error_message))
                     },
                     onSuccess = { newArticles ->
                         when (oldState) {
                             is ArticlesState.Loading,
                             is ArticlesState.Error ->
                                 ArticlesState.Success(
-                                    articles = newArticles,
+                                    items = newArticles,
                                     currentPage = page,
-                                    loadingMore = false,
+                                    isLoadingMore = false,
+                                    canLoadMore = newArticles.isNotEmpty(),
                                 )
 
                             is ArticlesState.Success ->
                                 ArticlesState.Success(
-                                    articles = oldState.articles + newArticles,
+                                    items = if (oldState.isRefreshing) newArticles
+                                    else oldState.items + newArticles,
                                     canLoadMore = newArticles.isNotEmpty(),
                                     currentPage = page,
-                                    loadingMore = false,
+                                    isLoadingMore = false,
                                 )
                         }
                     }
                 )
+            }
+        }
+    }
+
+    fun onEvent(event: ArticlesEvent) {
+        when (event) {
+            is ArticlesEvent.OnArticleSelected -> {
+
+            }
+
+            ArticlesEvent.OnLoadMore -> {
+                val currentState = _state.value
+                if (currentState is ArticlesState.Success
+                    && currentState.canLoadMore && !currentState.isLoadingMore
+                ) {
+                    viewModelScope.launch {
+                        loadArticles(currentState.currentPage + 1)
+                    }
+                }
+            }
+
+            ArticlesEvent.OnRefresh -> {
+                _state.update {
+                    when (it) {
+                        is ArticlesState.Loading,
+                        is ArticlesState.Error -> ArticlesState.Loading
+
+                        is ArticlesState.Success -> it.copy(refresh = true)
+                    }
+                }
+                viewModelScope.launch {
+                    loadArticles()
+                }
             }
         }
     }

@@ -1,15 +1,26 @@
 package com.instantsystem.news.list.presentation
 
 import com.instantsystem.core.domain.model.Article
+import com.instantsystem.news.list.domain.model.ArticleListItem
+import com.instantsystem.news.utils.UiText
 
 sealed class ArticlesState{
-    object Loading : ArticlesState()
+    data object Loading : ArticlesState()
     data class Success(
-        val articles: List<Article>,
+        val items: List<ArticleListItem>,
         val canLoadMore: Boolean = true,
         val currentPage: Int = 0,
-        val loadingMore: Boolean = false
+        val isLoadingMore: Boolean = false,
+        val refresh: Boolean = false
     ) : ArticlesState()
-    data class Error(val message: String) : ArticlesState()
-
+    data class Error(val message: UiText) : ArticlesState()
+    companion object {
+        sealed class ArticlesEvent {
+            data object OnRefresh : ArticlesEvent()
+            data object OnLoadMore : ArticlesEvent()
+            data class OnArticleSelected(val article: ArticleListItem) : ArticlesEvent()
+        }
+    }
+    val isRefreshing: Boolean
+        get() = this is Success && refresh
 }
