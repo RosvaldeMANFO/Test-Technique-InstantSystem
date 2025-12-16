@@ -1,7 +1,7 @@
-package com.instantsystem.news.list.domain
+package com.instantsystem.news.domain
 
 import com.instantsystem.core.domain.model.RequestParameters
-import com.instantsystem.news.list.domain.model.ArticleListItem
+import com.instantsystem.news.domain.model.ArticleListItem
 import kotlinx.coroutines.flow.Flow
 
 interface ArticlesRepository {

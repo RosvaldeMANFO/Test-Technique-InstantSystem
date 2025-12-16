@@ -1,9 +1,8 @@
-package com.instantsystem.news.list.presentation
+package com.instantsystem.news.presentation.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.instantsystem.news.list.domain.usecase.GetArticlesUseCase
-import com.instantsystem.news.list.presentation.ArticlesState.Companion.ArticlesEvent
+import com.instantsystem.news.domain.usecase.GetArticlesUseCase
 import com.instantsystem.news.utils.UiText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,6 +12,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import com.instantsystem.news.R
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.receiveAsFlow
 
 
 class ArticlesViewModel(
@@ -28,7 +29,8 @@ class ArticlesViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = ArticlesState.Loading,
     )
-
+    private val _eventChannel = Channel<ArticlesState.Companion.ArticlesEvent>()
+    val eventFlow = _eventChannel.receiveAsFlow()
 
     private suspend fun loadArticles(page: Int = 1) {
         _state.update {
@@ -77,13 +79,15 @@ class ArticlesViewModel(
         }
     }
 
-    fun onEvent(event: ArticlesEvent) {
+    fun onEvent(event: ArticlesState.Companion.ArticlesEvent) {
         when (event) {
-            is ArticlesEvent.OnArticleSelected -> {
-
+            is ArticlesState.Companion.ArticlesEvent.OnArticleSelected -> {
+                viewModelScope.launch {
+                    _eventChannel.send(event)
+                }
             }
 
-            ArticlesEvent.OnLoadMore -> {
+            ArticlesState.Companion.ArticlesEvent.OnLoadMore -> {
                 val currentState = _state.value
                 if (currentState is ArticlesState.Success
                     && currentState.canLoadMore && !currentState.isLoadingMore
@@ -94,7 +98,7 @@ class ArticlesViewModel(
                 }
             }
 
-            ArticlesEvent.OnRefresh -> {
+            ArticlesState.Companion.ArticlesEvent.OnRefresh -> {
                 _state.update {
                     when (it) {
                         is ArticlesState.Loading,

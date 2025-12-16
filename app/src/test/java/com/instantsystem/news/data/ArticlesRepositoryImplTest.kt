@@ -6,7 +6,6 @@ import com.instantsystem.core.domain.model.Article
 import com.instantsystem.core.domain.model.RequestParameters
 import com.instantsystem.core.domain.model.RequestResponse
 import com.instantsystem.core.domain.model.Source
-import com.instantsystem.news.list.data.ArticlesRepositoryImpl
 import io.mockk.coEvery
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest

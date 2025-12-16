@@ -1,13 +1,13 @@
-package com.instantsystem.news.list.data
+package com.instantsystem.news.data
 
 import android.os.Build
 import androidx.annotation.RequiresApi
 import com.instantsystem.core.domain.ArticlesApi
 import com.instantsystem.core.domain.model.RequestParameters
 import com.instantsystem.core.domain.model.RequestResponse
-import com.instantsystem.news.list.domain.ArticlesRepository
-import com.instantsystem.news.list.domain.model.ArticleListItem
-import com.instantsystem.news.list.domain.model.ArticleListItem.Companion.toListItem
+import com.instantsystem.news.domain.ArticlesRepository
+import com.instantsystem.news.domain.model.ArticleListItem
+import com.instantsystem.news.domain.model.ArticleListItem.Companion.toListItem
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 

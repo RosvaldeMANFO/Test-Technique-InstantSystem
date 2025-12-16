@@ -1,7 +1,6 @@
-package com.instantsystem.news.list.presentation
+package com.instantsystem.news.presentation.list
 
-import com.instantsystem.core.domain.model.Article
-import com.instantsystem.news.list.domain.model.ArticleListItem
+import com.instantsystem.news.domain.model.ArticleListItem
 import com.instantsystem.news.utils.UiText
 
 sealed class ArticlesState{
@@ -18,7 +17,7 @@ sealed class ArticlesState{
         sealed class ArticlesEvent {
             data object OnRefresh : ArticlesEvent()
             data object OnLoadMore : ArticlesEvent()
-            data class OnArticleSelected(val article: ArticleListItem) : ArticlesEvent()
+            data class OnArticleSelected(val item: ArticleListItem) : ArticlesEvent()
         }
     }
     val isRefreshing: Boolean

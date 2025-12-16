@@ -1,8 +1,8 @@
-package com.instantsystem.news.list.domain.usecase
+package com.instantsystem.news.domain.usecase
 
 import com.instantsystem.core.domain.model.RequestParameters
-import com.instantsystem.news.list.domain.ArticlesRepository
-import com.instantsystem.news.list.domain.model.ArticleListItem
+import com.instantsystem.news.domain.ArticlesRepository
+import com.instantsystem.news.domain.model.ArticleListItem
 import kotlinx.coroutines.flow.Flow
 
 class GetArticlesUseCase(

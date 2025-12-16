@@ -4,4 +4,5 @@
     <string name="empty_top_headlines">Aucun article à la une n\'est disponible.</string>
     <string name="news_detail">Détails</string>
     <string name="loading">Chargement...</string>
+    <string name="read_more">En savoir plus</string>
 </resources>

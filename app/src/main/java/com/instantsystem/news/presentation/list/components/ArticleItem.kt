@@ -1,4 +1,4 @@
-package com.instantsystem.news.list.presentation.components
+package com.instantsystem.news.presentation.list.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,21 +14,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.instantsystem.news.list.domain.model.ArticleListItem
-import com.instantsystem.news.list.presentation.ArticlesState.Companion.ArticlesEvent
+import com.instantsystem.news.domain.model.ArticleListItem
+import com.instantsystem.news.presentation.list.ArticlesState
 
 @Composable
 fun ArticleItem(
     article: ArticleListItem,
     modifier: Modifier = Modifier,
-    onEvent: (ArticlesEvent) -> Unit,
+    onEvent: (ArticlesState.Companion.ArticlesEvent) -> Unit,
 ) {
     Card(
-        modifier = Modifier.clickable { onEvent(ArticlesEvent.OnArticleSelected(article)) }
+        modifier = Modifier.clickable {
+            onEvent(ArticlesState.Companion.ArticlesEvent.OnArticleSelected(item = article))
+        }
     ) {
         Row(
             modifier = modifier.fillMaxWidth(),
@@ -55,26 +56,13 @@ fun ArticleItem(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
-                Row(
+                Text(
+                    text = article.author,
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        text = article.author,
-                        Modifier.weight(1f),
-                        style = MaterialTheme.typography.bodySmall,
-                        overflow = TextOverflow.Ellipsis,
-                        maxLines = 1,
-                    )
-                    Text(
-                        text = article.publishedAt,
-                        style = MaterialTheme.typography.bodySmall,
-                        textAlign = TextAlign.End,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
+                    style = MaterialTheme.typography.bodySmall,
+                    overflow = TextOverflow.Ellipsis,
+                    maxLines = 1,
+                )
             }
         }
     }
