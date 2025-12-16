@@ -13,12 +13,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.instantsystem.news.R
 import com.instantsystem.news.domain.model.ArticleListItem
 import com.instantsystem.news.presentation.detail.components.ArticleDetail
+import com.instantsystem.news.utils.Utils
 import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -52,13 +55,20 @@ fun ArticleDetailScreen(
         TopAppBar(
             title = {
                 Text(
-                    text = stringResource(R.string.news_detail),
-                    style = MaterialTheme.typography.headlineMedium
+                    text = if(showBackButton){
+                        stringResource(R.string.news_detail)
+                    } else {
+                        article.sourceName
+                    },
+                    style = MaterialTheme.typography.headlineMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             },
             navigationIcon = {
                 if (showBackButton) {
                     IconButton(
+                        modifier = Modifier.testTag(Utils.TestTag.BACK_BUTTON.name),
                         onClick = {
                             viewModel.onEvent(ArticleDetailState.Companion.ArticleDetailEvent.NavigateBack)
                         }

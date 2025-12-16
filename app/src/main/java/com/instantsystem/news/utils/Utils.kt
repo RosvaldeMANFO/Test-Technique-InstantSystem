@@ -17,7 +17,6 @@ object Utils {
         return locale.toLanguageTag().split("-").first()
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun String.toIsoDateTime(): String {
         return try {
             val offsetDateTime = OffsetDateTime.parse(this)
@@ -25,8 +24,17 @@ object Utils {
                 "MMM dd, yyyy HH:mm", Locale.getDefault()
             )
             offsetDateTime.format(outputFormatter)
-        } catch (e: DateTimeParseException) {
+        } catch (_: DateTimeParseException) {
             this
         }
+    }
+
+    enum class TestTag {
+        ARTICLE_LIST,
+        BACK_BUTTON,
+        ARTICLE_IMAGE,
+        ARTICLE_TITLE,
+        ARTICLE_CONTENT,
+        ARTICLE_LINK,
     }
 }

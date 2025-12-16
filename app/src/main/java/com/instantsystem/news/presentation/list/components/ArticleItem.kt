@@ -14,11 +14,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.instantsystem.news.domain.model.ArticleListItem
 import com.instantsystem.news.presentation.list.ArticlesState
+import com.instantsystem.news.utils.Utils
 
 @Composable
 fun ArticleItem(

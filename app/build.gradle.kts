@@ -15,12 +15,12 @@ android {
 
     defaultConfig {
         applicationId = "com.florientmanfo.news"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "com.instantsystem.news.InstrumentationTestRunner"
     }
 
     buildTypes {
@@ -85,6 +85,7 @@ dependencies {
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
     implementation(libs.koin.compose.viewmodel)
+    testImplementation(libs.koin.test)
 
     implementation(libs.coil.compose)
     implementation(libs.coil.network)
@@ -92,6 +93,7 @@ dependencies {
     testImplementation(libs.mockk)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
+    androidTestImplementation(libs.mockk.android)
 
     implementation(libs.androidx.compose.adaptive)
     implementation(libs.androidx.compose.adaptive.layout)

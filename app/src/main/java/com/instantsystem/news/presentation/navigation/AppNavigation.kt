@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.material3.adaptive.layout.AnimatedPane
 import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffoldRole
 import androidx.compose.material3.adaptive.layout.PaneAdaptedValue
@@ -16,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.window.core.layout.WindowWidthSizeClass
 import com.instantsystem.news.domain.model.ArticleListItem
 import com.instantsystem.news.presentation.detail.ArticleDetailScreen
 import com.instantsystem.news.presentation.list.ArticlesScreen
@@ -31,9 +33,13 @@ fun AppNavigation(
     val scaffoldNavigator = rememberListDetailPaneScaffoldNavigator<ArticleListItem>()
     val scope = rememberCoroutineScope()
     val backNavigationBehavior = BackNavigationBehavior.PopUntilScaffoldValueChange
+    val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
     val showBackIcon by remember {
         derivedStateOf {
-            scaffoldNavigator.scaffoldValue[ListDetailPaneScaffoldRole.Detail] == PaneAdaptedValue.Expanded
+            scaffoldNavigator.scaffoldValue[
+                ListDetailPaneScaffoldRole.Detail
+            ] == PaneAdaptedValue.Expanded && windowSizeClass.windowWidthSizeClass ==
+                    WindowWidthSizeClass.COMPACT
         }
     }
 

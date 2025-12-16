@@ -1,8 +1,6 @@
 package com.instantsystem.news.domain.model
 
-import android.os.Build
 import android.os.Parcelable
-import androidx.annotation.RequiresApi
 import com.instantsystem.core.domain.model.Article
 import com.instantsystem.news.utils.Utils.toIsoDateTime
 import kotlinx.parcelize.Parcelize
@@ -10,6 +8,7 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class ArticleListItem(
+    val sourceName: String,
     val title: String,
     val description: String,
     val author: String,
@@ -20,9 +19,9 @@ data class ArticleListItem(
 ) : Parcelable {
     companion object {
 
-        @RequiresApi(Build.VERSION_CODES.O)
         fun Article.toListItem(): ArticleListItem {
             return ArticleListItem(
+                sourceName = this.source.name,
                 title = this.title.trim(),
                 description = this.description?.trim() ?: "",
                 author = this.author?.trim() ?: "",

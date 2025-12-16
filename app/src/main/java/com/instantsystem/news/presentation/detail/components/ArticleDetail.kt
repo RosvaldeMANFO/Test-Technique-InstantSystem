@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -24,6 +25,7 @@ import coil3.compose.AsyncImage
 import com.instantsystem.news.R
 import com.instantsystem.news.domain.model.ArticleListItem
 import com.instantsystem.news.presentation.detail.ArticleDetailState
+import com.instantsystem.news.utils.Utils
 
 @Composable
 fun ArticleDetail(
@@ -48,6 +50,7 @@ fun ArticleDetail(
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(1f)
+                        .testTag(Utils.TestTag.ARTICLE_IMAGE.name)
                 )
             }
             stickyHeader {
@@ -60,7 +63,9 @@ fun ArticleDetail(
                     Text(
                         text = article.title,
                         style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .testTag(Utils.TestTag.ARTICLE_TITLE.name)
+                            .fillMaxWidth(),
                         overflow = TextOverflow.Ellipsis
                     )
                     Row(
@@ -106,6 +111,7 @@ fun ArticleDetail(
                             textAlign = TextAlign.Justify
                         ),
                         modifier = Modifier
+                            .testTag(Utils.TestTag.ARTICLE_CONTENT.name)
                             .fillMaxWidth()
                     )
                     Text(
@@ -117,8 +123,13 @@ fun ArticleDetail(
                             .fillMaxWidth()
                             .padding(bottom = 16.dp)
                             .padding(8.dp)
+                            .testTag(Utils.TestTag.ARTICLE_LINK.name)
                             .clickable {
-                                onEvent(ArticleDetailState.Companion.ArticleDetailEvent.OnOpenInBrowser(article.url))
+                                onEvent(
+                                    ArticleDetailState.Companion.ArticleDetailEvent.OnOpenInBrowser(
+                                        article.url
+                                    )
+                                )
                             }
                     )
                 }
